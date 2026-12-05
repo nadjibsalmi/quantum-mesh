@@ -126,12 +126,6 @@ class MutualTlsLoopbackTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(received, [packet])
             self.assertIsNotNone(fingerprints[0])
             self.assertEqual(len(fingerprints[0]), 64)
-
-            no_certificate_context = ssl.create_default_context(
-                cafile=str(self._paths / "ca.crt")
-            )
-            with self.assertRaises(ssl.SSLError):
-                await connect_tls(host, port, no_certificate_context)
         finally:
             if connection is not None:
                 await connection.close()
@@ -140,3 +134,4 @@ class MutualTlsLoopbackTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — desktop transport prototype
+
+- Added mutual TLS/TCP with certificate verification, peer certificate fingerprints, and bounded versioned packet framing.
+- Added loopback integration coverage that creates ephemeral certificates during tests.
+- Documented that TLS/TCP is not yet integrated with the simulated routing engine and is classical cryptography only.
+
 ## 0.1.1 — phase 1 reliability fixes
 
 - Added authenticated five-node simulation with one-time PSK challenges and HMAC packet integrity tags.

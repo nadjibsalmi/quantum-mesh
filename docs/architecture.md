@@ -12,4 +12,4 @@ sequenceDiagram
   D-->>S: Delivery is modeled locally
 ```
 
-This implementation is a discrete graph simulation: it does not transmit packets or model radio interference. HMAC proof and packet tags are available only with centrally registered, out-of-band shared secrets. A production transport must define framing, reviewed authenticated key establishment, durable replay handling, congestion behavior, and interoperable protocol versions before connecting this model to sockets.
+The routing model is a discrete graph simulation and does not model radio interference. A separate TLS/TCP transport prototype uses bounded, versioned JSON frames and caller-supplied mutual-trust certificate contexts. It is not yet wired into the graph router. HMAC proof and packet tags are available only with centrally registered, out-of-band shared secrets. A production release still needs reviewed post-quantum key establishment, durable replay handling, congestion behavior, interoperable protocol negotiation, and independent security review.

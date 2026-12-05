@@ -9,6 +9,7 @@ An experimental, local-first reference for resilient messaging over intermittent
 | Multi-hop forwarding | Implemented in reference simulator | `Mesh.route`, five-node test |
 | Peer discovery | Simulated topology | deterministic links in simulator |
 | Peer authentication | Simulated HMAC PSK proof and packet tags | `PeerAuthenticator`, replay test |
+| Desktop transport | Mutual TLS/TCP framing prototype | loopback certificate-auth test |
 | Store-and-forward | SQLite persistence and retry after partition | restart/recovery test |
 | Gateway recovery | Authorized, healthy, leased gateway failover | closest eligible gateway test |
 | Hybrid post-quantum cryptography | Not implemented | no PQ guarantees are claimed |
@@ -44,7 +45,7 @@ Run from the repository root. To run the notebook, install its optional packages
 
 ## Scope and limitations
 
-No real radio discovery, socket transport, QUIC, WebRTC, gateway tunneling, mobile application, hybrid X25519/ML-KEM handshake, signature credential lifecycle, or production security audit is included. The notebook's cryptography cell only reports whether optional libraries can be imported; availability does not establish correct integration. Results are simulated, not measurements of physical networks. See [architecture](docs/architecture.md), [threat model](docs/threat-model.md), and [platform limitations](docs/platform-limitations.md).
+No radio discovery, QUIC, WebRTC, gateway tunneling, mobile application, hybrid X25519/ML-KEM handshake, signature credential lifecycle, or production security audit is included. TLS/TCP is a transport prototype and requires correctly provisioned mutual-trust certificate contexts. The notebook's cryptography cell only reports whether optional libraries can be imported; availability does not establish correct integration. Simulation results are not physical-network measurements. See [architecture](docs/architecture.md), [threat model](docs/threat-model.md), and [platform limitations](docs/platform-limitations.md).
 
 ## French overview
 

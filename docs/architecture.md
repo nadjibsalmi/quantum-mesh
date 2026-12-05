@@ -12,4 +12,4 @@ sequenceDiagram
   D-->>S: Delivery is modeled locally
 ```
 
-This implementation is a discrete graph simulation: it does not transmit packets, model radio interference, or establish real peer identities. A production transport must define framing, authenticated key establishment, replay windows, congestion behavior, and interoperable protocol versions before connecting this model to sockets.
+This implementation is a discrete graph simulation: it does not transmit packets or model radio interference. HMAC proof and packet tags are available only with centrally registered, out-of-band shared secrets. A production transport must define framing, reviewed authenticated key establishment, durable replay handling, congestion behavior, and interoperable protocol versions before connecting this model to sockets.

@@ -6,10 +6,11 @@ An experimental, local-first reference for resilient messaging over intermittent
 
 | Capability | Status | Evidence |
 |---|---|---|
-| Multi-hop forwarding | Implemented in reference simulator | `src/quantum_mesh/network.py`, unit tests |
+| Multi-hop forwarding | Implemented in reference simulator | `Mesh.route`, five-node test |
 | Peer discovery | Simulated topology | deterministic links in simulator |
-| Store-and-forward | Implemented with SQLite | `src/quantum_mesh/storage.py` |
-| Gateway recovery | Simulated and policy-gated | `GatewayRegistry`, tests |
+| Peer authentication | Simulated HMAC PSK proof and packet tags | `PeerAuthenticator`, replay test |
+| Store-and-forward | SQLite persistence and retry after partition | restart/recovery test |
+| Gateway recovery | Authorized, healthy, leased gateway failover | closest eligible gateway test |
 | Hybrid post-quantum cryptography | Not implemented | no PQ guarantees are claimed |
 | Android / iOS | Not implemented | platform limits documented |
 | Network simulation | Implemented | `simulate()` |
@@ -27,7 +28,7 @@ flowchart LR
   C <--> F[Transport adapter interface]
 ```
 
-The simulator models reachability, hop limits, packet expiry, duplicate suppression, partitions, and intermittent delivery. The SQLite queue persists opaque payload bytes and expiry metadata. An HMAC helper demonstrates integrity checks when peers already share a secret; it is **not** a peer key exchange, public-key identity, end-to-end messaging protocol, or post-quantum construction.
+The simulator models reachability, hop limits, packet expiry, bounded duplicate suppression, partitions, and intermittent delivery. The SQLite queue persists signed packet metadata and opaque payload bytes across restarts, with an explicit byte quota. An HMAC PSK helper demonstrates challenge proof and packet integrity when nodes already share provisioned secrets; it is **not** a real transport handshake, encryption, public-key identity, forward secrecy, or post-quantum construction. SQLite payloads are not encrypted at rest.
 
 ## Quick start
 
@@ -57,4 +58,3 @@ python -m quantum_mesh.cli simulate --nodes 10 --seed 7
 ```
 
 See [contributing](CONTRIBUTING.md), [security policy](SECURITY.md), and [roadmap](docs/roadmap.md).
-

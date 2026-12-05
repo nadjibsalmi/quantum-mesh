@@ -36,9 +36,9 @@ class Packet:
     def authenticated_bytes(self) -> bytes:
         """Canonical signed fields for this prototype's shared-key integrity tag."""
         body = {
-            "created_at": self.created_at,
+            "created_at": float(self.created_at),
             "destination": self.destination,
-            "expires_at": self.expires_at,
+            "expires_at": float(self.expires_at),
             "hop_limit": self.hop_limit,
             "packet_id": self.packet_id,
             "payload_hex": self.payload.hex(),

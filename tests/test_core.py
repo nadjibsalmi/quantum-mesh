@@ -51,6 +51,9 @@ class CoreTests(unittest.TestCase):
             self.assertEqual(first_store.pending("c", now=12)[0][1], b"deferred")
 
             recovered_store = MessageStore(path)
+            restored = recovered_store.pending_packets("c", now=13)
+            self.assertEqual(len(restored), 1)
+            self.assertTrue(authenticator.verify_packet(restored[0]))
             mesh.connect("b", "c")
             self.assertEqual(mesh.flush_pending("c", recovered_store, now=13), 1)
             self.assertEqual(mesh.delivered["c"], [b"deferred"])

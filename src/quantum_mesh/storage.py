@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 import time
+import uuid
 from pathlib import Path
 
 from .protocol import Packet
@@ -14,7 +15,11 @@ class MessageStore:
                  max_messages: int = 10_000) -> None:
         if max_bytes <= 0 or max_messages <= 0:
             raise ValueError("storage limits must be positive")
-        self.path = str(path)
+        self._memory = str(path) == ":memory:"
+        self.path = (f"file:quantum_mesh_{uuid.uuid4().hex}?mode=memory&cache=shared"
+                     if self._memory else str(path))
+        self._anchor = (sqlite3.connect(self.path, uri=True, timeout=5)
+                        if self._memory else None)
         self.max_bytes = max_bytes
         self.max_messages = max_messages
         with self._connect() as db:
@@ -46,10 +51,17 @@ class MessageStore:
             )
 
     def _connect(self) -> sqlite3.Connection:
-        db = sqlite3.connect(self.path, timeout=5)
-        db.execute("PRAGMA journal_mode=WAL")
+        db = sqlite3.connect(self.path, timeout=5, uri=self._memory)
+        if not self._memory:
+            db.execute("PRAGMA journal_mode=WAL")
         db.execute("PRAGMA busy_timeout=5000")
         return db
+
+    def close(self) -> None:
+        """Release the anchor connection used to keep an in-memory queue alive."""
+        if self._anchor is not None:
+            self._anchor.close()
+            self._anchor = None
 
     def _has_capacity(self, db: sqlite3.Connection, payload_size: int) -> bool:
         count, used = db.execute(

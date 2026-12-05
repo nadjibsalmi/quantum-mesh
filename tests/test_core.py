@@ -122,6 +122,12 @@ class CoreTests(unittest.TestCase):
             self.assertTrue(count_limited.enqueue("zero-1", "dst", b"", 100, now=1))
             self.assertFalse(count_limited.enqueue("zero-2", "dst", b"", 100, now=1))
 
+    def test_in_memory_store_persists_across_connections(self):
+        store = MessageStore(":memory:")
+        self.assertTrue(store.enqueue("memory-1", "dst", b"kept", 100, now=1))
+        self.assertEqual(store.pending("dst", now=2), [("memory-1", b"kept", 100.0)])
+        store.close()
+
     def test_gateway_failover_uses_authorized_reachable_gateway(self):
         registry = GatewayRegistry()
         registry.advertise("g1", authorized=True, healthy=True, lease_until=100)

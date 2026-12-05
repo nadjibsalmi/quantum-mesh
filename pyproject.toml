@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-mesh"
+version = "0.1.0"
+description = "Experimental resilient-network simulator and delayed-message reference"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+notebook = ["jupyter==1.1.1", "networkx==3.4.2", "numpy==2.2.1", "pandas==2.2.3", "matplotlib==3.10.0"]
+dev = ["ruff==0.8.6", "mypy==1.14.1"]
+
+[project.scripts]
+quantum-mesh = "quantum_mesh.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

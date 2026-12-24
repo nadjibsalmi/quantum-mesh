@@ -1,0 +1,18 @@
+{
+  "classical_event_simulation": {
+    "status": "simulated",
+    "symbol": "quantum_mesh.simulation.simulate_events",
+    "test": "tests/test_event_simulation.py"
+  },
+  "event_cli": {
+    "status": "implemented",
+    "symbol": "quantum_mesh.cli.main",
+    "test": "tests/test_event_simulation.py"
+  },
+  "dynamic_topology": {
+    "status": "planned"
+  },
+  "physical_quantum_network": {
+    "status": "unavailable"
+  }
+}

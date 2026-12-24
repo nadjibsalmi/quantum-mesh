@@ -1,0 +1,3 @@
+# Deployment status
+
+The TLS/TCP adapter is an experimental library component, not a supervised network daemon. It requires a server `SSLContext` with a certificate and trusted client CA, and client contexts with a trusted server CA, hostname verification, and client certificates. Each connection exposes the peer certificate SHA-256 fingerprint for application policy to map to a node identity. Use Python 3.10+ and provision certificates through an established PKI; do not reuse the self-signed test fixtures. The mesh router and transport are not yet integrated. Do not use for emergency or sensitive communications. Production deployment requires protocol/security review, key lifecycle, platform permission handling, and interoperability tests.

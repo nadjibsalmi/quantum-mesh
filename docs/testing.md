@@ -1,0 +1,3 @@
+# Testing
+
+The `unittest` suite covers five-node authenticated multi-hop delivery, per-process duplicate suppression, partition/recovery retry after reopening SQLite, packet validation, one-time PSK challenge proof, tamper rejection, queue duplicate/expiry/quota/ack behavior, gateway authorization and failover, packet framing, and a mutually authenticated TLS/TCP loopback connection (requires OpenSSL to generate ephemeral certificates). Run `python -m unittest discover -s tests -v` after `python -m pip install -e .`. CI runs the suite, Ruff, and executes the notebook on pushes and pull requests.
